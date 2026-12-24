@@ -1,0 +1,31 @@
+Świąteczna podróż Gustawa: autorzy materiałów
+
+Model kota
+  "cat Walk", Erina eka syaharani (Sketchfab), CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Zmiany: nowe futro i umaszczenie Gustawa, nowe pozy, czapka, zęby.
+
+Ziemia, chmury, Księżyc i Droga Mleczna
+  Solar System Scope, CC BY 4.0
+  https://www.solarsystemscope.com/textures/
+  Zmiany: zmniejszone i przeliczone do WebP.
+
+Drzewa, śnieg, meble, podłogi i oświetlenie
+  Poly Haven, CC0
+  https://polyhaven.com
+  fir_sapling_medium, snow_02, steel_frame_shelves_01, metal_office_desk, modern_arm_chair_01,
+  classic_laptop, WetFloorSign_01, dirty_carpet, terrazzo_tiles, rogland_moonlit_night,
+  christmas_photo_studio_04
+
+Głos
+  Piper, pl_PL-darkman-medium (zbiór CC0)
+
+Kroje pisma
+  Young Serif, Bricolage Grotesque (SIL Open Font License 1.1)
+
+Silnik
+  three.js (MIT)
+
+Muzyka
+  "Cicha noc" i "Jingle Bells" to utwory z domeny publicznej, zagrane tu od nowa.
+  Pozostałe melodie powstały dla tej strony.
