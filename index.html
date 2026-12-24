@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0d2036" />
     <meta name="robots" content="noindex, nofollow" />
+    <script>window.early={};["./gustaw/cat.glb","./gustaw/coat.webp","./gustaw/fur.webp","./world/carpet_c.webp","./world/carpet_n.webp","./world/chair.glb","./world/clouds.webp","./world/desk.glb","./world/earth.webp","./world/fir_c.webp","./world/fir_g.webp","./world/fir_n.webp","./world/laptop.glb","./world/milky.webp","./world/moon.webp","./world/night.hdr","./world/shelf.glb","./world/snow_c.webp","./world/snow_n.webp","./world/studio.hdr","./world/terrazzo_c.webp","./world/wet.glb"].forEach(function(u){var c=new AbortController(),r=fetch(u,{signal:c.signal,priority:'low'});r.catch(function(){});early[u]=[c,r]})</script>
     <title>Świąteczna podróż Gustawa</title>
     <meta name="description" content="Gustaw dostał głos. Ma uwagi do Twoich świątecznych KPI-ów." />
     <meta property="og:title" content="Świąteczna podróż Gustawa" />
@@ -13,18 +14,32 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥬</text></svg>" />
-    <script type="module" crossorigin src="./assets/index-D_Lj_RM9.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Du0nWfrk.css">
+    <style>html{background:#0d2036}</style>
+    <script>
+      // Too old a browser cannot even parse the bundle and a poor line may lose it, so this has to live outside of it.
+      addEventListener('error', function (e) {
+        var ours = e.target && e.target.tagName === 'SCRIPT' ? e.target.src : e.filename
+        if (ours && ours.indexOf('/assets/') > 0) document.body.classList.add('broken')
+      }, true)
+    </script>
+    <script type="module" crossorigin src="./assets/index-Ci-ziP8f.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DDdzN_y3.css">
   </head>
   <body>
     <div id="view" aria-hidden="true"></div>
     <div id="veil"></div>
+    <div id="loading"></div>
     <main id="stage">
       <section id="intro">
         <h1>🎄 Witaj<span id="name"></span>!</h1>
         <div class="actions">
           <button id="sound-on" type="button">Włącz dźwięk</button>
           <button id="sound-off" type="button">Oglądam po cichu</button>
+        </div>
+        <div id="wait" role="progressbar" aria-label="Wczytywanie">
+          <div id="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p>Gustaw poprawia czapkę… <span id="percent">0%</span></p>
+          <p id="slow">Pierwsze ładowanie może zająć kilka minut</p>
         </div>
       </section>
       <div id="beats"></div>
@@ -49,7 +64,9 @@
     </main>
     <div id="flash"></div>
     <div id="track"></div>
-    <div id="loading">Gustaw poprawia czapkę…</div>
-    <div id="broken">Ta przeglądarka nie udźwignęła Gustawa. Otwórz link w Chrome albo Safari.</div>
+    <div id="broken">
+      <p>Ta przeglądarka nie udźwignęła Gustawa. Otwórz link w Chrome albo Safari.</p>
+      <button type="button" onclick="location.reload()">Spróbuj jeszcze raz</button>
+    </div>
   </body>
 </html>
