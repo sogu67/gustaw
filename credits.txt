@@ -27,5 +27,15 @@ Silnik
   three.js (MIT)
 
 Muzyka
-  "Cicha noc" i "Jingle Bells" to utwory z domeny publicznej, zagrane tu od nowa.
-  Pozostałe melodie powstały dla tej strony.
+  "Silent Night", "Local Forecast - Elevator", "Monkeys Spinning Monkeys"
+  Kevin MacLeod (incompetech.com), CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Zmiany: skrócone i zapętlone.
+  "Jingle Bells" z orbity: załoga Gemini 6, 16 grudnia 1965, NASA, domena publiczna
+  Melodia lotu powstała dla tej strony z próbek VCSL (Versilian Studios, CC0)
+
+Dźwięki
+  Start rakiety: Artemis II, nagranie NASA (Kennedy Space Center), domena publiczna
+  Klaśnięcia: VCSL (Versilian Studios), CC0
+  Śmiech: lmbubec (Wikimedia Commons), CC0
+  Pozostałe: Joseph Sardin, BigSoundBank.com, CC0
