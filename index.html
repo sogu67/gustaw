@@ -16,14 +16,23 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥬</text></svg>" />
     <style>html{background:#0d2036}</style>
     <script>
-      // Too old a browser cannot even parse the bundle and a poor line may lose it, so this has to live outside of it.
+      // For browsers from before 2022; the bundle is translated for them, but what is built in stays missing.
+      ;[Array, String, Object.getPrototypeOf(Int8Array)].forEach(function (c) {
+        if (!c.prototype.at) Object.defineProperty(c.prototype, 'at', { value: function (n) { return this[n < 0 ? this.length + n : n] }, writable: true, configurable: true })
+      })
+      // What stops the bundle from running at all has to be caught outside of it.
       addEventListener('error', function (e) {
-        var ours = e.target && e.target.tagName === 'SCRIPT' ? e.target.src : e.filename
-        if (ours && ours.indexOf('/assets/') > 0) document.body.classList.add('broken')
+        var lost = e.target && e.target.tagName === 'SCRIPT'
+        if (((lost ? e.target.src : e.filename) || '').indexOf('/assets/') < 0) return
+        if (!lost && !/SyntaxError/.test(e.message)) return
+        // A page kept by the browser asks for a script that a newer version has replaced: get the page itself anew.
+        if (lost && location.search.indexOf('fresh') < 0) return location.replace(location.pathname + '?fresh=' + Date.now() + location.hash)
+        document.getElementById('why').textContent = lost ? 'skrypt' : e.message
+        document.body.classList.add('broken')
       }, true)
     </script>
-    <script type="module" crossorigin src="./assets/index-Ci-ziP8f.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DDdzN_y3.css">
+    <script type="module" crossorigin src="./assets/index-CMtVR5sx.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-3lIpKBVS.css">
   </head>
   <body>
     <div id="view" aria-hidden="true"></div>
@@ -65,8 +74,10 @@
     <div id="flash"></div>
     <div id="track"></div>
     <div id="broken">
-      <p>Ta przeglądarka nie udźwignęła Gustawa. Otwórz link w Chrome albo Safari.</p>
+      <p>Gustaw potknął się na starcie.</p>
       <button type="button" onclick="location.reload()">Spróbuj jeszcze raz</button>
-    </div>
+      <a id="outside" hidden>Otwórz w przeglądarce</a>
+      <small id="why"></small>
+    </div>
   </body>
 </html>
